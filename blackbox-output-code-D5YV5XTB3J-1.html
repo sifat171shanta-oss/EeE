@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For My Elu ❤️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script&family=Lato&display=swap');
+
+  * {
+    box-sizing: border-box;
+  }
+  body, html {
+    margin: 0; padding: 0;
+    font-family: 'Lato', sans-serif;
+    background: #ffffff;
+    color: #333;
+    scroll-behavior: smooth;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  #scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: #ffdbe6;
+    width: 0%;
+    z-index: 1001;
+    transition: width 0.3s ease-out;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    background: #ffffffcc;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem;
+    border-bottom: 1px solid #f0e6e9;
+  }
+  nav a {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #aa718b;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    cursor:pointer;
+  }
+  nav a:hover, nav a.active {
+    color: #ffaced;
+    background: #ffdbe6;
+    box-shadow: 0 0 8px #ffdbe6aa;
+    transform: scale(1.05);
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  #hero {
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fff0f5, #fbe9f0);
+    text-align: center;
+    padding: 0 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero h1 {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: 4rem;
+    margin: 0.25rem 0;
+    color: #dd7596;
+    text-shadow: 0 1px 3px #fcc9e1bb;
+  }
+  #hero p.subtitle {
+    font-size: 1.25rem;
+    color: #bb4069;
+    margin-bottom: 1.5rem;
+  }
+
+  #typing-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #cc739d;
+    min-height: 2em;
+    margin-bottom: 2rem;
+  }
+
+  #hero button {
+    background: #ffdbe6;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    color: #aa718b;
+    cursor: pointer;
+    box-shadow: 0 0 5px #ffcae2cc;
+    transition: all 0.3s ease;
+    font-weight: bold;
+  }
+  #hero button:hover {
+    background: #ffcade;
+    box-shadow: 0 0 12px #ffcadecc;
+    transform: scale(1.05);
+    color: #fff;
+  }
+
+  #floating-hearts {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .heart {
+    position: absolute;
+    font-size: 18px;
+    color: #ffdbe695;
+    animation: floatUp 15s linear infinite;
+    opacity: 0.2;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) translateX(0) scale(1); opacity: 0.2;}
+    50% { opacity: 0.4;}
+    100% { transform: translateY(-100vh) translateX(50px) scale(1.2); opacity: 0;}
+  }
+
+  section {
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  h2 {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: #bb4069;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #ffdbe6;
+    display: inline-block;
+    padding-bottom: 0.2rem;
+  }
+
+  p, li {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #665050;
+  }
+
+  #gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 1rem;
+  }
+  #gallery img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(221, 117, 150, 0.2);
+    transition: transform 0.6s ease, filter 0.5s ease, box-shadow 0.5s ease;
+    cursor: pointer;
+    object-fit: cover;
+  }
+  #gallery img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+    box-shadow: 0 8px 20px rgba(255, 173, 206, 0.4);
+  }
+  #gallery figcaption {
+    font-family: 'Dancing Script', cursive;
+    color: #cc739d;
+    font-size: 1rem;
+    margin-top: 0.3rem;
+    text-align: center;
+  }
+  figure {
+    margin: 0;
+  }
+
+  .about-lines {
+    margin-top: 1rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #dd7596;
+    line-height: 1.3;
+  }
+
+  .about-lines p {
+    margin: 0.3rem 0;
+  }
+
+  #love-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 1rem;
+    list-style: none;
+    padding-left: 0;
+  }
+  #love-list li {
+    background: #ffdbe6cc;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 3px 8px #ffcade66;
+    cursor: default;
+    transition: all 0.3s ease;
+  }
+  #love-list li:hover {
+    background: #ffcade;
+    color: #fff;
+    box-shadow: 0 6px 15px #ffcadecc;
+    transform: scale(1.07);
+  }
+
+  #quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  #quotes li {
+    font-family: 'Dancing Script', cursive;
+    background: #f8f6f4;
+    color: #bb4069;
+    font-size: 1.4rem;
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #ffdbe665;
+    text-align: center;
+  }
+
+  #message {
+    font-size: 1.2rem;
+    line-height: 1.75;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  #message strong {
+    font-family: 'Dancing Script', cursive;
+    color: #cc739d;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1rem 1rem 2rem;
+    font-weight: 600;
+    color: #aa718b;
+    font-family: 'Dancing Script', cursive;
+    background: #fff0f5;
+    box-shadow: inset 0 1px 3px #fcc9e1aa;
+  }
+
+  @media (max-width: 600px) {
+    #hero h1 {
+      font-size: 3rem;
+    }
+    #hero button {
+      width: 100%;
+    }
+    nav {
+      gap: 1rem;
+      padding: 0.75rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<nav>
+  <a href="#hero" class="nav-link active">Home</a>
+  <a href="#our-story" class="nav-link">Our Story</a>
+  <a href="#gallery-section" class="nav-link">Her Gallery</a>
+  <a href="#about-her" class="nav-link">About Her</a>
+  <a href="#love-section" class="nav-link">What I Love</a>
+  <a href="#long-distance" class="nav-link">Long Distance</a>
+  <a href="#quotes-section" class="nav-link">Quotes</a>
+  <a href="#message" class="nav-link">Message</a>
+</nav>
+
+<section id="hero">
+  <div id="floating-hearts">
+    <span class="heart" style="left:10%; animation-delay:0s;">❤️</span>
+    <span class="heart" style="left:30%; font-size: 22px; animation-delay:5s;">💖</span>
+    <span class="heart" style="left:50%; font-size: 18px; animation-delay:3s;">💕</span>
+    <span class="heart" style="left:70%; font-size: 20px; animation-delay:7s;">❤️</span>
+    <span class="heart" style="left:85%; font-size: 15px; animation-delay:2s;">💗</span>
+  </div>
+  <h1>For My Elu ❤️</h1>
+  <p class="subtitle">Even miles apart, you are always in my heart.</p>
+  <div id="typing-text"></div>
+  <button onclick="document.getElementById('our-story').scrollIntoView({behavior:'smooth'})">Our Story</button>
+
+  <!-- Soft portrait image of Elu in hero -->
+  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD..." alt="Elu soft portrait" style="position:absolute; bottom:10px; right:10px; width:180px; border-radius: 15px; box-shadow: 0 6px 14px #ffdbe6cc; opacity: 0.25; pointer-events:none; user-select:none;">
+</section>
+
+<div class="container">
+  <section id="our-story">
+    <h2>Our Story</h2>
+    <p>
+      From the moment our paths crossed, something beautiful began. Though miles stretch between us, our love remains strong and unwavering. Since July 2025, every day has been a reminder that distance can never dull the depth of what we share. Our bond is simple, real, and profoundly deep – a connection that truly feels like home.
+    </p>
+  </section>
+
+  <section id="gallery-section">
+    <h2>Her Gallery ❤️</h2>
+    <div id="gallery" aria-label="Gallery of Elu's photos">
+      <figure><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD..." alt="Elu photo 1" /><figcaption>My favorite person.</figcaption></figure>
+      <figure><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD..." alt="Elu photo 2" /><figcaption>My favorite person.</figcaption></figure>
+      <figure><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD..." alt="Elu photo 3" /><figcaption>My favorite person.</figcaption></figure>
+      <figure><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD..." alt="Elu photo 4" /><figcaption>My favorite person.</figcaption></figure>
+      <figure><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD..." alt="Elu photo 5" /><figcaption>My favorite person.</figcaption></figure>
+      <figure><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD..." alt="Elu photo 6" /><figcaption>My favorite person.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="about-her">
+    <h2>About Her (Elu)</h2>
+    <p>
+      She is my peace. The kindness she carries in her heart touches every moment. Her presence softens every rough edge of life and makes everything better. In her arms, I find the calm and safety I have always longed for. She feels like home.
+    </p>
+    <div class="about-lines">
+      <p>She is my calm.</p>
+      <p>She is my safe place.</p>
+      <p>She is everything.</p>
+    </div>
+  </section>
+
+  <section id="love-section">
+    <h2>What I Love About Her</h2>
+    <ul id="love-list" aria-label="Things I love about her">
+      <li>Her smile</li>
+      <li>Her voice</li>
+      <li>Her laugh</li>
+      <li>Her kindness</li>
+      <li>The way she understands me</li>
+      <li>Her little habits</li>
+      <li>Everything about her</li>
+    </ul>
+  </section>
+
+  <section id="long-distance">
+    <h2>Long Distance Love</h2>
+    <p>
+      The distance is tough, but every moment spent waiting is worth it because our love is stronger than any miles we face. I hold onto the hope of being together soon and cherish every memory that keeps us close in spirit.
+    </p>
+    <blockquote style="font-style: italic; font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: #cc739d; border-left: 3px solid #ffdbe6; padding-left: 1rem; margin-top: 1rem;">
+      “Distance means nothing when you mean everything.”
+    </blockquote>
+  </section>
+
+  <section id="quotes-section">
+    <h2>Sweet Simple Quotes</h2>
+    <ul id="quotes" aria-label="Romantic quotes for Elu">
+      <li>You are my peace.</li>
+      <li>I choose you. Always.</li>
+      <li>You feel like home.</li>
+      <li>You are my favorite person.</li>
+      <li>My heart is yours.</li>
+      <li>With you, everything feels right.</li>
+      <li>You are enough for me.</li>
+      <li>I miss you a little more every day.</li>
+      <li>You are my happiness.</li>
+      <li>Forever isn’t enough with you.</li>
+    </ul>
+  </section>
+
+  <section id="message">
+    <h2>Message For Her</h2>
+    <p>
+      Elu, you are the light in my life that shines even across the distance. Every day without you feels incomplete, yet your love fills my heart completely. I miss you deeply but cherish every moment we share. I promise to always be here, loving you, supporting you, and staying by your side forever. You mean everything to me.
+    </p>
+  </section>
+</div>
+
+<footer>
+  Made with love by Sifat for Elu ❤️
+</footer>
+
+<script>
+  const typingTextElem = document.getElementById('typing-text');
+  const textToType = 'I love you more every day…';
+  let index = 0;
+
+  function typingEffect() {
+    if(index < textToType.length) {
+      typingTextElem.textContent += textToType.charAt(index);
+      index++;
+      setTimeout(typingEffect, 150);
+    }
+  }
+  typingEffect();
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (scrollTop / scrollHeight) * 100;
+    document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a');
+
+    sections.forEach((section, idx) => {
+      const top = section.offsetTop - 80; 
+      const bottom = top + section.offsetHeight;
+      if (scrollTop >= top && scrollTop < bottom) {
+        navLinks.forEach((link) => link.classList.remove('active'));
+        if(navLinks[idx]) navLinks[idx].classList.add('active');
+      }
+    });
+  });
+
+  function revealOnScroll() {
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section => {
+      const top = section.getBoundingClientRect().top;
+      if(top < window.innerHeight - 100) {
+        section.classList.add('visible');
+      }
+    });
+  }
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+</script>
+
+</body>
+</html>
